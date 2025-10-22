@@ -41,12 +41,17 @@ export class SmartpingTeamMatchTeam extends BaseModel {
 		this.#team = properties.team;
 		this.#clubCode = properties.clubCode;
 
+		const teamKey = `team${properties.letter}` as const;
+
 		for (const player of properties.players) {
-			this.#players[`team${properties.letter}`].push(
+			const name = properties.letter === 'A' ? player.xja : player.xjb;
+			const details = properties.letter === 'A' ? player.xca : player.xcb;
+
+			this.#players[teamKey].push(
 				new SmartpingTeamMatchPlayer(
 					{
-						name: player.xja,
-						details: player.xca,
+						name,
+						details,
 						clubCode: this.#clubCode,
 					},
 					this.context,
